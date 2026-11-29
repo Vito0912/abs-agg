@@ -7,7 +7,7 @@ import { enrichMetadata } from '../metadata/enrichment'
 import { availableCatalogProviders } from '../metadata/catalog-providers'
 import type { MetadataBundle, MetadataQuery } from '../types'
 import { setRequestLogAttributes, setSearchCacheLogAttributes } from '../telemetry/context'
-import { browserSourceError, shouldRejectBrowserRequest } from '../middleware/browserSource'
+import { getBrowserSourceError } from '../middleware/browserSource'
 import { ProviderCooldownError, providerRetryAfterMs } from '../providers/rateLimit'
 
 const querySchema = z.object({
@@ -55,7 +55,8 @@ async function search(req: Request): Promise<MetadataBundle> {
 }
 
 export async function searchHandler(req: Request, res: Response): Promise<void> {
-  const rejected = shouldRejectBrowserRequest(req)
+  const browserSourceError = getBrowserSourceError(req)
+  const rejected = browserSourceError !== undefined
   if (rejected) res.status(403).json({ error: browserSourceError })
 
   if (pendingSearches.size >= 32) {
