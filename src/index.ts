@@ -13,9 +13,11 @@ import { dbManager } from './database/manager'
 import { closeCatalogCache } from './cache/catalog'
 import { startCatalogMetrics } from './telemetry/catalog'
 import { drainSearches } from './routes/search'
+import { isTrustedProxy } from './middleware/networkAccess'
 
 const app = express()
 app.disable('x-powered-by')
+app.set('trust proxy', isTrustedProxy)
 const port = Number(process.env.PORT || 3000)
 let server: Server | undefined
 let shuttingDown = false
