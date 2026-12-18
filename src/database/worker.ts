@@ -18,7 +18,6 @@ async function openDatabase(dbPath: string): Promise<MetadataDatabase> {
   const sqlite = openSqlite(dbPath)
   try {
     const result = await migrateDatabase(sqlite, dbPath)
-    sqlite.pragma('optimize = 0x10002')
     if (result.applied.length > 0) {
       logger.info('Database migrations completed', { count: result.applied.length, rebuilt: result.rebuilt })
     }

@@ -38,7 +38,6 @@ app.use(handleRequestError)
 
 async function startServer(): Promise<void> {
   await dbManager.generation()
-  await dbManager.prune()
   await providerRegistry.loadProviders(path.join(__dirname, 'providers'))
   stopCatalogMetrics = startCatalogMetrics(providerRegistry.getAllConfigs().map((provider) => provider.id))
 

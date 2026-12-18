@@ -28,6 +28,8 @@ export async function migrateDatabase(sqlite: Database.Database, databasePath: s
   })
   const available = await migrator.getMigrations()
   const pending = available.filter((migration) => !migration.executedAt)
+  if (pending.length === 0) return { applied: [], rebuilt: false }
+
   let backupPath: string | undefined
 
   if (pending.length > 0 && version > 0) {
