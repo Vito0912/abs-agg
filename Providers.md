@@ -1,6 +1,6 @@
 # Metadata Providers
 
-Total Providers: 23
+Total Providers: 24
 
 ## Table of Contents
 
@@ -25,6 +25,7 @@ Total Providers: 23
 - [Podium Entertainment](#podium)
 - [Skoobe](#skoobe)
 - [Soundbooth Theater](#soundbooththeater)
+- [Spotify](#spotify)
 - [Storytel](#storytel)
 - [The StoryGraph](#storygraph)
 
@@ -1048,6 +1049,62 @@ Under "Auth" use `abs`
 For deployments with authentication enabled, use the configured `AUTH_TOKEN` instead.
 
 > The URL can be replaced by your own deployment. The hosted provider can break at any moment.
+
+---
+
+## Spotify
+
+**ID:** `spotify`
+
+**Description:** Audiobook metadata from Spotify with narrators and chapter timings. Works out of the box via the public web player API; uses the official Web API when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are configured.
+
+**Metadata provider:** [Spotify](https://open.spotify.com/)
+
+### Parameters
+
+#### Optional Parameters
+
+| Name | Type | Validation | Default | Description |
+|------|------|------------|---------|-------------|
+| `market` | regex | `^[A-Za-z]{2}$` | US | Spotify market as an ISO 3166-1 alpha-2 country code (official Web API only; ignored in web mode) |
+| `limit` | int | 1-10 | 5 | Maximum audiobooks to return |
+
+### Returned Fields
+
+- `title`
+- `author`
+- `narrator`
+- `description`
+- `cover`
+- `publisher`
+- `publishedYear`
+- `language`
+- `duration`
+
+### Example Request
+
+```
+GET /spotify/search?title=example&author=author
+```
+
+### Add to Audiobookshelf
+
+```
+https://provider.vito0912.de/spotify
+```
+
+Under "Auth" use `abs`
+
+For deployments with authentication enabled, use the configured `AUTH_TOKEN` instead.
+
+> The URL can be replaced by your own deployment. The hosted provider can break at any moment.
+
+### Comments
+
+- Without credentials, metadata is collected through Spotify's public web player interface. Audiobooks that require a purchase only return summary data in that mode.
+- Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from a Spotify developer application to use the official Web API instead; see docs/spotify.md.
+- The market parameter only applies to the official Web API. Web mode follows the market of the server's location.
+- Audiobook availability depends on the selected market.
 
 ---
 

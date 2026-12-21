@@ -40,6 +40,7 @@ const providerCases = {
   podium: { title: 'He Who Fights with Monsters' },
   skoobe: { title: 'Harry Potter', params: { type: 'all' } },
   soundbooththeater: { title: 'Dungeon Crawler Carl' },
+  spotify: { title: 'The Hobbit', params: { market: 'US' } },
   storygraph: { title: 'The Hobbit' },
   storytel: { title: 'Harry Potter', params: { language: 'de' } }
 }

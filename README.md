@@ -28,6 +28,7 @@ abs-agg named after "aggregate" and the German "AGG", because each provider shou
 - Podium Entertainment
 - Skoobe
 - Soundbooth Theater
+- Spotify
 - Storytel
 - The StoryGraph
 - Local catalog
@@ -124,6 +125,8 @@ Environment variables:
 | `HARDCOVER_TOKEN`                  | No                        | API token for Hardcover provider                                             |
 | `GOODREADS_KEY`                    | No                        | API key for Goodreads provider                                               |
 | `DEEZER_ACCESS_TOKEN`              | No                        | Token for higher rate limits                                                 |
+| `SPOTIFY_CLIENT_ID`                | Optional, for Spotify     | Spotify Web API client ID - enables the official API mode, see [docs/spotify.md](docs/spotify.md) |
+| `SPOTIFY_CLIENT_SECRET`            | Optional, for Spotify     | Spotify Web API client secret                                                                    |
 | `ENABLE_LOCAL_PROVIDER`            | No                        | Enable the local catalog provider (default: false)                           |
 | `ENABLE_CROSS_PROVIDER_ENRICHMENT` | No                        | Fill missing fields from compatible stored metadata (default: false)         |
 | `METADATA_DATABASE_PATH`           | No                        | SQLite database path (default: ./data/metadata.sqlite)                       |
