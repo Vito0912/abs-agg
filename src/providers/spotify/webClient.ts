@@ -257,7 +257,10 @@ export async function searchWebAudiobooks(
   const query = buildSearchQuery(title, author)
   if (!query) return []
 
-  const data = await graphqlRequest('searchAudiobooks', { searchTerm: query, offset: 0, limit })
+  // Spotify's search composition depends on the requested page size: small
+  // limits silently drop purchase-restricted audiobooks, so always fetch a
+  // full page and slice client-side
+  const data = await graphqlRequest('searchAudiobooks', { searchTerm: query, offset: 0, limit: Math.max(limit, 20) })
   const parsed = searchResponseSchema.safeParse(data)
   if (!parsed.success) throw new Error('Unexpected Spotify web search response shape')
 
