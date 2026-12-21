@@ -125,7 +125,7 @@ Environment variables:
 | `HARDCOVER_TOKEN`                  | No                        | API token for Hardcover provider                                             |
 | `GOODREADS_KEY`                    | No                        | API key for Goodreads provider                                               |
 | `DEEZER_ACCESS_TOKEN`              | No                        | Token for higher rate limits                                                 |
-| `SPOTIFY_CLIENT_ID`                | Only for Spotify          | Spotify Web API client ID                                                    |
+| `SPOTIFY_CLIENT_ID`                | Only for Spotify          | Spotify Web API client ID, see [docs/spotify.md](docs/spotify.md)              |
 | `SPOTIFY_CLIENT_SECRET`            | Only for Spotify          | Spotify Web API client secret                                                |
 | `ENABLE_LOCAL_PROVIDER`            | No                        | Enable the local catalog provider (default: false)                           |
 | `ENABLE_CROSS_PROVIDER_ENRICHMENT` | No                        | Fill missing fields from compatible stored metadata (default: false)         |
