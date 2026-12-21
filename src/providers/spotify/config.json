@@ -1,0 +1,52 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "provider": {
+    "name": "Spotify",
+    "url": "https://open.spotify.com/"
+  },
+  "available": true,
+  "addToAudiobookshelf": true,
+  "description": "Audiobook metadata from Spotify's Web API with narrators and chapter timings",
+  "url": "https://open.spotify.com/",
+  "identityScope": ["market"],
+  "requiredEnv": ["SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET"],
+  "parameters": [
+    {
+      "name": "market",
+      "required": false,
+      "validation": {
+        "type": "regex",
+        "pattern": "^[A-Za-z]{2}$"
+      },
+      "description": "Spotify market as an ISO 3166-1 alpha-2 country code",
+      "default": "US"
+    },
+    {
+      "name": "limit",
+      "required": false,
+      "validation": {
+        "type": "int",
+        "min": 1,
+        "max": 10
+      },
+      "description": "Maximum audiobooks to return",
+      "default": 5
+    }
+  ],
+  "returnedFields": [
+    "title",
+    "author",
+    "narrator",
+    "description",
+    "cover",
+    "publisher",
+    "publishedYear",
+    "language",
+    "duration"
+  ],
+  "comments": [
+    "Requires SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from a Spotify developer application.",
+    "Audiobook availability depends on the selected market."
+  ]
+}

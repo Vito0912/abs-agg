@@ -27,6 +27,8 @@ const allowedHosts = new Set([
   'api.nextory.com',
   'thunder.api.overdrive.com',
   'podiumentertainment.com',
+  'api.spotify.com',
+  'accounts.spotify.com',
   'www.skoobe.de',
   'api.soundbooththeater.com',
   'app.thestorygraph.com',
