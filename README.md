@@ -122,7 +122,7 @@ Environment variables:
 | `AUTH_TOKEN`                       | No                        | Enables and uses value as authentication                                     |
 | `PROVIDER_WHITELIST`               | No                        | Comma-separated provider IDs to load (default: all available providers)      |
 | `HARDCOVER_TOKEN`                  | No                        | API token for Hardcover provider                                             |
-| `GOODREADS_KEY`                    | No                        | API key for Goodreads provider                                               |
+| `GOODREADS_API_KEY`                | No                        | API key for Goodreads provider                                               |
 | `DEEZER_ACCESS_TOKEN`              | No                        | Token for higher rate limits                                                 |
 | `ENABLE_LOCAL_PROVIDER`            | No                        | Enable the local catalog provider (default: false)                           |
 | `ENABLE_CROSS_PROVIDER_ENRICHMENT` | No                        | Fill missing fields from compatible stored metadata (default: false)         |
