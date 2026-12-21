@@ -1056,7 +1056,7 @@ For deployments with authentication enabled, use the configured `AUTH_TOKEN` ins
 
 **ID:** `spotify`
 
-**Description:** Audiobook metadata from Spotify's Web API with narrators and chapter timings
+**Description:** Audiobook metadata from Spotify with narrators and chapter timings. Works out of the box via the public web player API; uses the official Web API when SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are configured.
 
 **Metadata provider:** [Spotify](https://open.spotify.com/)
 
@@ -1066,7 +1066,7 @@ For deployments with authentication enabled, use the configured `AUTH_TOKEN` ins
 
 | Name | Type | Validation | Default | Description |
 |------|------|------------|---------|-------------|
-| `market` | regex | `^[A-Za-z]{2}$` | US | Spotify market as an ISO 3166-1 alpha-2 country code |
+| `market` | regex | `^[A-Za-z]{2}$` | US | Spotify market as an ISO 3166-1 alpha-2 country code (official Web API only; ignored in web mode) |
 | `limit` | int | 1-10 | 5 | Maximum audiobooks to return |
 
 ### Returned Fields
@@ -1101,7 +1101,9 @@ For deployments with authentication enabled, use the configured `AUTH_TOKEN` ins
 
 ### Comments
 
-- Requires SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from a Spotify developer application.
+- Without credentials, metadata is collected through Spotify's public web player interface. Audiobooks that require a purchase only return summary data in that mode.
+- Set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET from a Spotify developer application to use the official Web API instead; see docs/spotify.md.
+- The market parameter only applies to the official Web API. Web mode follows the market of the server's location.
 - Audiobook availability depends on the selected market.
 
 ---

@@ -7,9 +7,16 @@ import { fetchAudiobook, searchAudiobooks } from './client'
 import { mapSpotifyAudiobook } from './mapper'
 import { spotifyIdSchema, spotifyMarketSchema } from './schemas'
 import type { SpotifyAudiobook } from './types'
+import { fetchWebAudiobook, searchWebAudiobooks, spotifyIdFromUri } from './webClient'
+import { mapWebAudiobook, mapWebSearchSummary } from './webMapper'
+import type { WebSearchAudiobook } from './webTypes'
 
 function market(params: ParsedParameters): string {
   return spotifyMarketSchema.parse(String(params.market || 'US').toUpperCase())
+}
+
+export function useApiBackend(): boolean {
+  return Boolean(process.env.SPOTIFY_CLIENT_ID?.trim() && process.env.SPOTIFY_CLIENT_SECRET?.trim())
 }
 
 export default class SpotifyProvider extends BaseProvider {
@@ -26,6 +33,15 @@ export default class SpotifyProvider extends BaseProvider {
     if (spotifyId.success) {
       const book = await this.getBookById(spotifyId.data, normalizedParams)
       if (book) return [book]
+    }
+
+    if (!useApiBackend()) {
+      const results = await searchWebAudiobooks(title, author, limit)
+      const books = await mapConcurrent(results.slice(0, limit), 3, (audiobook) => {
+        return this.loadWebBook(audiobook, normalizedParams)
+      })
+
+      return books.filter((book): book is BookMetadata => book !== null)
     }
 
     const audiobooks = await searchAudiobooks(title, author, marketCode, limit)
@@ -56,7 +72,36 @@ export default class SpotifyProvider extends BaseProvider {
     }
   }
 
+  private async loadWebBook(audiobook: WebSearchAudiobook, params: ParsedParameters): Promise<BookMetadata | null> {
+    const bookId = spotifyIdFromUri(audiobook.uri)
+    if (!bookId) return null
+
+    try {
+      const book = await this.getBookById(bookId, params)
+      if (book) return book
+
+      return mapWebSearchSummary(audiobook)
+    } catch (error) {
+      if (error instanceof ProviderRateLimitError || error instanceof ProviderCooldownError) throw error
+
+      logger.warn('Spotify audiobook detail unavailable, using search summary', {
+        provider: this.config.id,
+        'spotify.audiobook_id': bookId,
+        ...errorAttributes(error)
+      })
+
+      return mapWebSearchSummary(audiobook)
+    }
+  }
+
   protected async fetchBook(bookId: string, params: ParsedParameters): Promise<BookMetadata | null> {
+    if (!useApiBackend()) {
+      const record = await fetchWebAudiobook(bookId)
+      if (!record || record === 'restricted') return null
+
+      return mapWebAudiobook(record)
+    }
+
     const record = await fetchAudiobook(bookId, market(params))
 
     return record ? mapSpotifyAudiobook(record) : null
