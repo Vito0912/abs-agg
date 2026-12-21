@@ -47,7 +47,7 @@ export class ParameterValidator {
         return { valid: true, parsedValue: value }
       }
       return { valid: false, error: `Value does not match pattern: ${rule.pattern}` }
-    } catch (e) {
+    } catch {
       return { valid: false, error: 'Invalid regex pattern' }
     }
   }
